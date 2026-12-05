@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>روان ومازن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, a love note — few hues, lots of air
+   IDEA: a keepsake album tied with the bouquet's twine: pink daisies, ivory gown, warm fairy lights
+   PICTURE: the golden-lit ring photo as a big framed print; daisy shapes drift on the locked cover
+   COLOUR and TYPE: ivory + daisy pink + fairy-light gold; Aref Ruqaa for names, Plex Arabic for text, Amiri for the letter
+   LAYOUT: locked cover → hero print + day counter → engagement album → videos → our year → letter */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf5f0,#1c1317);--bg2:light-dark(#f6e4e6,#281a20);--card:light-dark(#fffdfb,#2c1e24);
+--ink:light-dark(#3b2a2f,#f5e9e6);--soft:light-dark(#7d6268,#c9b0b5);
+--rose:light-dark(#c06683,#e79ab2);--gold:light-dark(#a87a2e,#dcb469);--line:light-dark(#ead3d6,#3e2a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font:700 clamp(34px,5vw,50px)/1.15 "Aref Ruqaa",serif;margin:0 0 6px;color:var(--ink);text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 30px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;overflow:hidden;
+background:radial-gradient(120% 80% at 50% 0%,light-dark(#fff8f2,#33222a) 0%,var(--bg2) 55%,light-dark(#efcfd6,#1c1317) 100%);transition:opacity .9s,visibility .9s}
+#gate.gone{opacity:0;visibility:hidden}
+.daisy{position:absolute;top:-80px;width:var(--s);height:var(--s);opacity:.55;animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes fall{to{transform:translateY(calc(100vh + 160px)) rotate(300deg)}}
+.lock{position:relative;width:min(420px,100%);text-align:center;background:color-mix(in srgb,var(--card) 82%,transparent);
+backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:28px;padding:40px 28px 32px;box-shadow:0 30px 80px -30px light-dark(#c0668366,#000a)}
+.mono{font:700 64px/1 "Aref Ruqaa",serif;color:var(--rose);margin:0}
+.mono span{color:var(--gold);font-size:.55em;vertical-align:middle;margin:0 10px}
+.lock p{margin:14px 0 22px;color:var(--soft)}
+.lock input{width:100%;height:54px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+font:18px "IBM Plex Sans Arabic",sans-serif;text-align:center;padding:0 14px}
+.lock input:focus{outline:none;border-color:var(--rose)}
+.lock button{margin-top:14px;width:100%;height:54px;border:0;border-radius:16px;background:var(--rose);color:#fff;font-weight:600;font-size:18px}
+.lock button:disabled{opacity:.7}
+#msg{min-height:1.6em;margin:12px 0 0;color:var(--rose);font-size:15px}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+</style>
+<div id="gate">
+  <div id="petals" aria-hidden="true"></div>
+  <form class="lock" id="lockForm" autocomplete="off">
+    <p class="mono">ر<span>♡</span>م</p>
+    <p>في حاجة مستنياكي هنا<br>بس محتاجة كلمة السر</p>
+    <input id="pw" type="text" inputmode="text" placeholder="اكتبي كلمة السر" aria-label="كلمة السر" autocapitalize="off" spellcheck="false">
+    <button id="go" type="submit">افتحي</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div>
+
+<main id="app" hidden>
+
+<style>
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;
+background:linear-gradient(180deg,var(--bg2),var(--bg));padding-top:clamp(56px,8vw,110px)}
+.print{margin:0;background:var(--card);padding:14px 14px 18px;border-radius:6px;box-shadow:0 40px 70px -30px light-dark(#7a3c4d66,#000c);transform:rotate(-2deg);max-width:520px;justify-self:center;width:100%}
+.print img{display:block;width:100%;height:auto;max-height:76svh;object-fit:cover;border-radius:3px}
+.print figcaption{font:400 22px "Aref Ruqaa",serif;color:var(--gold);text-align:center;margin-top:10px}
+.names{font:700 clamp(56px,9vw,112px)/1.05 "Aref Ruqaa",serif;margin:0;color:var(--ink)}
+.names i{font-style:normal;color:var(--rose);display:block;font-size:.5em;margin:4px 0}
+.date{font:400 22px "Amiri",serif;color:var(--gold);margin:14px 0 26px}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;text-align:center;min-width:84px}
+.count b{display:block;font:600 clamp(26px,4vw,34px)/1.1 "IBM Plex Sans Arabic";color:var(--rose)}
+.count span{font-size:13px;color:var(--soft)}
+.lead{margin:22px 0 0;color:var(--soft);max-width:34ch}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;min-height:auto}.count{justify-content:center}.lead{margin-inline:auto}.print{transform:rotate(-1.5deg)}}
+</style>
+<section class="band hero">
+  <figure class="print"><img id="heroImg" alt="روان ومازن يوم الخطوبة"><figcaption>٥ / ١٢ / ٢٠٢٥</figcaption></figure>
+  <div>
+    <h1 class="names">روان<i>♡</i>مازن</h1>
+    <p class="date">سنة كاملة من يوم ما الدبلة اتلبست</p>
+    <div class="count" id="count"></div>
+    <p class="lead">عدّاد شغّال من ليلة الخطوبة لحد اللحظة دي.</p>
+  </div>
+</section>
+
+<style>
+.flow{position:relative;display:flex;flex-direction:column;gap:clamp(36px,7vw,90px);max-width:920px;margin:20px auto 0;padding-bottom:20px}
+.flow::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed light-dark(#d9b98a,#6b5333);opacity:.8}
+.ph{position:relative;width:min(430px,78%);border:0;padding:12px 12px 34px;background:var(--card);border-radius:4px;cursor:zoom-in;
+box-shadow:0 30px 60px -30px light-dark(#7a3c4d88,#000);opacity:0;scale:.82;rotate:calc(var(--r)*3);translate:var(--x) calc(70px + var(--py,0)*1px);
+transition:opacity 1s ease,scale 1.1s cubic-bezier(.2,.8,.2,1),rotate 1.2s cubic-bezier(.2,.8,.2,1),translate 1.1s cubic-bezier(.2,.8,.2,1)}
+.item{position:relative;display:flex}
+.item:nth-child(odd){justify-content:flex-start}.item:nth-child(even){justify-content:flex-end}
+.item:nth-child(odd) .ph{--x:60px}.item:nth-child(even) .ph{--x:-60px}
+.note{position:absolute;top:50%;width:min(40%,340px);margin:0;text-align:center;font:700 clamp(30px,4.2vw,50px)/1.25 "Aref Ruqaa",serif;color:var(--rose);
+opacity:0;translate:0 30px;rotate:var(--nr);transition:opacity 1.2s .35s ease,translate 1.2s .35s cubic-bezier(.2,.8,.2,1);text-wrap:balance;pointer-events:none}
+.note small{display:block;font:400 .42em/1.6 "Amiri",serif;color:var(--gold);margin-top:4px}
+.item:nth-child(odd) .note{left:2%}.item:nth-child(even) .note{right:2%}
+.item.in .note{opacity:1;translate:0 -50%}
+.item:nth-child(3n) .note{color:var(--gold)}
+.ph.in{opacity:1;scale:1;rotate:var(--r);translate:0 calc(var(--py,0)*1px);transition:opacity 1s ease,scale 1.1s cubic-bezier(.2,.8,.2,1),rotate 1.2s cubic-bezier(.2,.8,.2,1),translate 1.1s cubic-bezier(.2,.8,.2,1)}
+.ph.done{transition:opacity 1s,scale .4s,rotate .6s,translate .2s linear}
+.ph img{display:block;width:100%;height:auto;max-height:72svh;object-fit:contain;border-radius:2px;background:var(--bg2)}
+.ph::after{content:"✿";position:absolute;bottom:6px;left:50%;translate:-50% 0;color:var(--rose);font-size:18px;opacity:.8}
+.ph::before{content:"";position:absolute;top:-12px;left:50%;width:80px;height:24px;translate:-50% 0;rotate:-3deg;background:light-dark(#f3d3dccc,#6a3b4acc);border-radius:2px}
+.ph:hover{scale:1.03}
+@media(max-width:600px){.flow::before{display:none}.ph{width:80%}.item:nth-child(odd) .ph{--x:30px}.item:nth-child(even) .ph{--x:-30px}
+.item{flex-direction:column}.item:nth-child(odd){align-items:flex-start}.item:nth-child(even){align-items:flex-end}
+.note{position:static;width:auto;max-width:80%;font-size:30px;margin-top:14px;translate:0 20px}.item.in .note{translate:0 0}}
+
+</style>
+<section class="band" id="day">
+  <div class="wrap">
+    <h2>ليلة الخطوبة</h2>
+    <p class="sub">انزلي براحة… الصور هتيجي لوحدها.</p>
+    <div class="flow" id="dayAlbum"></div>
+  </div>
+</section>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;align-items:center}
+.vids video{width:100%;height:auto;max-height:78svh;object-fit:contain;border-radius:20px;background:#000;display:block;box-shadow:0 20px 40px -24px light-dark(#7a3c4d88,#000)}
+#videos{background:var(--bg2)}
+.vbox{position:relative;border-radius:20px;overflow:hidden;background:#000;min-height:220px;box-shadow:0 20px 40px -24px light-dark(#7a3c4d88,#000)}
+.vbox img{display:block;width:100%;height:auto;max-height:78svh;object-fit:contain;margin:auto}
+.vplay{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:#ffffffd9;color:var(--rose);font-size:28px;padding-inline-start:6px;box-shadow:0 10px 30px #0005}
+</style>
+<section class="band" id="videos">
+  <div class="wrap">
+    <h2>لحظات بتتحرك</h2>
+        <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<style>
+
+</style>
+<section class="band" id="story">
+  <div class="wrap">
+    <h2>وسنة من الحكايات</h2>
+    <p class="sub">من أول السيلفي القديمة لحد النهارده.</p>
+    <div class="flow" id="yearGrid"></div>
+  </div>
+</section>
+
+<style>
+#letterBand{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.letter{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(28px,6vw,56px);
+font:400 clamp(20px,2.6vw,24px)/2 "Amiri",serif;box-shadow:0 30px 60px -36px light-dark(#7a3c4d88,#000);position:relative}
+.letter::before{content:"✿";position:absolute;top:-22px;inset-inline-start:50%;translate:50% 0;font-size:34px;color:var(--rose);background:var(--bg);border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
+.letter p{margin:0 0 .4em}
+.letter .last{font:700 clamp(26px,4vw,34px)/1.5 "Aref Ruqaa",serif;color:var(--rose);margin-top:.6em}
+.letter .sign{text-align:end;color:var(--gold);font-family:"Aref Ruqaa",serif;font-size:28px;margin-top:.6em}
+footer{text-align:center;padding:40px 16px 70px;color:var(--soft);font-size:14px}
+</style>
+<section class="band" id="letterBand"><div class="letter" id="letter"></div></section>
+<footer>٥ ديسمبر ٢٠٢٥ ، وكل يوم بعده</footer>
+</main>
+
+<style>
+#lb{position:fixed;inset:0;z-index:60;background:#0d0809f2;display:none;place-items:center}
+#lb.on{display:grid}
+#lb img{max-width:94vw;max-height:86svh;border-radius:6px;object-fit:contain}
+#lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:24px;display:grid;place-items:center}
+#lbX{top:16px;left:16px}#lbP{right:12px;top:50%}#lbN{left:12px;top:50%}
+#mus{position:fixed;bottom:18px;left:18px;z-index:40;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--rose);font-size:22px;box-shadow:0 10px 24px -12px #0006;display:none;place-items:center}
+#mus.show{display:grid}#mus.playing{animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px light-dark(#c0668322,#e79ab222)}}
+</style>
+<div id="lb" role="dialog" aria-label="عرض الصورة"><img id="lbImg" alt=""><button id="lbX" aria-label="إغلاق">✕</button><button id="lbP" aria-label="السابقة">›</button><button id="lbN" aria-label="التالية">‹</button></div>
+<button id="mus" aria-label="تشغيل أو إيقاف الأغنية">♪</button>
+<audio id="song" loop preload="none"></audio>
+
+<script>
+{
+const V={"s": "nRbTrHyFwt+FhSTce8YBhA==", "i": "h3JJN7V4e2g2nmnc", "c": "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", "n": 150000};let KEY;const SILENT="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+const $=id=>document.getElementById(id);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const norm=s=>s.normalize('NFC').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\p{L}\p{N}_\s]/gu,'').replace(/\s+/g,' ').trim().toLowerCase();
+
+const petals=$('petals'),daisy='<svg viewBox="0 0 40 40"><g fill="#e8a9bd">'+Array.from({length:10},(_,i)=>`<ellipse cx="20" cy="9" rx="3.6" ry="9" transform="rotate(${i*36} 20 20)"/>`).join('')+'</g><circle cx="20" cy="20" r="5" fill="#e3c25a"/></svg>';
+petals.innerHTML=Array.from({length:14},(_,i)=>`<div class="daisy" style="left:${(i*7.3+3)%100}%;--s:${22+(i*13)%28}px;--d:${11+(i*5)%10}s;--dl:-${(i*1.7)%12}s">${daisy}</div>`).join('');
+
+const song=$('song'),mus=$('mus');let musicOn=false,hasMusic=false;
+const playSong=()=>{if(!hasMusic||!musicOn)return;song.play().then(()=>mus.classList.add('playing')).catch(()=>{})};
+mus.onclick=()=>{musicOn=!musicOn;if(musicOn)playSong();else{song.pause();mus.classList.remove('playing')}};
+
+async function open(pw){
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(pw)),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(V.s),iterations:V.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);KEY=key;
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(V.i)},key,b64(V.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+$('lockForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const pw=$('pw').value;if(!pw.trim())return;
+  try{song.src=SILENT;song.play().then(()=>song.pause()).catch(()=>{})}catch(_){}
+  $('go').disabled=true;$('msg').textContent='لحظة…';
+  try{const m=await open(pw);build(m);$('gate').classList.add('gone');$('app').hidden=false;window.scrollTo(0,0);
+    hasMusic=!!m.music;if(hasMusic){mus.classList.add('show');musicOn=true;dec(m.music,'audio/mpeg').then(u=>{song.src=u;playSong()}).catch(()=>{})}}
+  catch(err){$('msg').textContent='قربتي… جربي تاني ♡';const f=$('lockForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('go').disabled=false}
+});
+
+let all=[],cur=0;const cache={};
+const dec=(p,t)=>cache[p]||(cache[p]=fetch(p).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(b=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},KEY,new Uint8Array(b,12))).then(pt=>URL.createObjectURL(new Blob([pt],{type:t}))));
+function build(m){
+  dec(m.hero.s,'image/jpeg').then(u=>$('heroImg').src=u);
+  const R=[-3,2.5,-1.5,3,-2,1.5,-2.5,2];
+  const N=m.notes||[],esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const tile=(x,i)=>{const n=N[i%N.length]||['',''];return `<div class="item"><button class="ph" data-i="${i}" style="--r:${R[i%R.length]}deg" aria-label="افتحي الصورة"><img data-s="${x.s}" width="${x.w}" height="${x.h}" alt=""></button><p class="note" style="--nr:${R[(i+3)%R.length]*1.5}deg">${esc(n[0])}${n[1]?`<small>${esc(n[1])}</small>`:''}</p></div>`};
+  all=[...m.day,...m.story];
+  $('dayAlbum').innerHTML=m.day.map((x,i)=>tile(x,i)).join('');
+  $('yearGrid').innerHTML=m.story.map((x,i)=>tile(x,i+m.day.length)).join('');
+  $('vids').innerHTML=m.videos.map(v=>`<div class="vbox" data-v="${v.s}"><img data-s="${v.p}" alt=""><button class="vplay" aria-label="شغّلي الفيديو">▶</button></div>`).join('');
+  const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const im=e.target;lazy.unobserve(im);dec(im.dataset.s,'image/jpeg').then(u=>im.src=u).catch(()=>{})}}),{rootMargin:'900px 0px'});
+  document.querySelectorAll('img[data-s]').forEach(im=>lazy.observe(im));
+  const L=m.letter.split('\n'),sign=L.pop(),last=L.pop();
+  $('letter').innerHTML=L.map(t=>`<p></p>`).join('')+'<p class="last"></p><p class="sign"></p>';
+  const ps=$('letter').querySelectorAll('p');L.forEach((t,i)=>ps[i].textContent=t);ps[L.length].textContent=last;ps[L.length+1].textContent=sign;
+  const phs=[...document.querySelectorAll('.ph')];
+  phs.forEach(b=>b.onclick=()=>show(+b.dataset.i));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');t.parentElement.classList.add('in');setTimeout(()=>t.classList.add('done'),1200);io.unobserve(t)}}),{rootMargin:'0px 0px -12% 0px',threshold:.15});
+  phs.forEach(b=>io.observe(b));
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0;
+  const drift=()=>{raf=0;const vh=innerHeight;for(const b of phs){const r=b.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)continue;const c=(r.top+r.height/2-vh/2)/vh;b.style.setProperty('--py',(c*-40).toFixed(1))}};
+  if(!still){addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(drift)},{passive:true});drift()}
+  const vids=[];
+  const wire=v=>{vids.push(v);v.addEventListener('play',()=>{vids.forEach(o=>o!==v&&o.pause());song.pause();mus.classList.remove('playing')});
+    const resume=()=>{if(!vids.some(o=>!o.paused&&!o.ended))playSong()};v.addEventListener('pause',resume);v.addEventListener('ended',resume)};
+  document.querySelectorAll('.vbox').forEach(bx=>bx.querySelector('.vplay').onclick=async()=>{const bt=bx.querySelector('.vplay');bt.textContent='…';bt.disabled=true;
+    try{const u=await dec(bx.dataset.v,'video/mp4');const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=u;v.poster=bx.querySelector('img').src;bx.replaceWith(v);wire(v);v.play().catch(()=>{})}catch(_){bt.textContent='▶';bt.disabled=false}});
+  tick();setInterval(tick,1000);
+}
+
+const start=Date.UTC(2025,11,4,22,0,0);
+const ar=n=>n.toLocaleString('ar-EG');
+function tick(){
+  let s=Math.max(0,Math.floor((Date.now()-start)/1000));
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const mi=Math.floor(s/60);s%=60;
+  $('count').innerHTML=[[d,'يوم'],[h,'ساعة'],[mi,'دقيقة'],[s,'ثانية']].map(([n,l])=>`<div><b>${ar(n)}</b><span>${l}</span></div>`).join('');
+}
+
+const lb=$('lb'),li=$('lbImg');
+function show(i){cur=(i+all.length)%all.length;const x=all[cur];li.removeAttribute('src');lb.classList.add('on');dec(x.s,'image/jpeg').then(u=>{if(all[cur]===x)li.src=u})}
+const close=()=>lb.classList.remove('on');
+$('lbX').onclick=close;$('lbP').onclick=()=>show(cur-1);$('lbN').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur-1);if(e.key==='ArrowLeft')show(cur+1)});
+let x0=null;lb.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(dx>0?cur+1:cur-1);x0=null});
+}
+</script>
+</body>
+</html>
